@@ -10,6 +10,7 @@ interface ProtectedRouteProps {
 }
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({children}) => {
+  console.log("protected route");
     const user = useSelector((state:RootState)=>state.user.activeUser);
   return user ? <>{children}</> : < Navigate to="/auth/signin" replace/>
 }

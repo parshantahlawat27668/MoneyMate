@@ -1,5 +1,5 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
-import jwt from "jsonwebtoken";
+import jwt,{SignOptions} from "jsonwebtoken"
 import { config } from "dotenv"
 config();
 
@@ -75,25 +75,25 @@ const userSchema = new Schema<IUser>(
   { timestamps: true }
 );
 
-userSchema.methods.generateAccessToken = function (this: IUser): string {
+userSchema.methods.generateAccessToken = function ():string {
   return jwt.sign(
-    { _id: this._id },
+    {_id:this._id},
     process.env.ACCESS_TOKEN_SECRET as string,
     {
-      expiresIn: process.env.ACCESS_TOKEN_EXPIRY,
-      algorithm: "HS256",
-    }
+      expiresIn:process.env.ACCESS_TOKEN_EXPIRY || "30m",
+      algorithm:"HS256"
+    } as SignOptions
   );
 };
 
-userSchema.methods.generateRefreshToken = function (this: IUser): string {
+userSchema.methods.generateRefreshToken = async function (this: IUser): Promise<string> {
   return jwt.sign(
-    { _id: this._id },
+    {_id:this._id},
     process.env.REFRESH_TOKEN_SECRET as string,
     {
-      expiresIn: process.env.REFRESH_TOKEN_EXPIRY,
-      algorithm: "HS256",
-    }
+      expiresIn:process.env.REFRESH_TOKEN_EXPIRY || "7d",
+      algorithm:"HS256"
+    } as SignOptions
   );
 };
 

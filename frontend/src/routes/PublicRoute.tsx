@@ -10,7 +10,7 @@ interface PublicRouteProps {
 
 const PublicRoute:React.FC<PublicRouteProps> = ({children}) => {
   const user = useSelector((state:RootState)=>state.user.activeUser);
-  return user ? <Navigate to="/dashboard" replace/> : children;
+  return user ? <Navigate to="/home" replace/> : children;
 }
 
 export default PublicRoute

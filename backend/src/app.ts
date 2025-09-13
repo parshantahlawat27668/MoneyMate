@@ -3,7 +3,7 @@ const app:Application = express();
 import cors from "cors"
 import cookieParser from "cookie-parser"
 import authRouter from "./routes/auth.route"
-import noteRouter from "./routes/note.route"
+import transactionRouter from "./routes/transaction.route"
 import { errorHandler } from './middlewares/errorHandler.middleware';
 
 app.use(cors({
@@ -14,7 +14,7 @@ app.use(cors({
 }));
 
 app.options(/^\/.*$/, cors({
-    origin: process.env.CORS_ORIGIN,
+    origin: process.env.CORS_ORIGIN,    
     credentials: true
 }));
 
@@ -29,7 +29,7 @@ app.use(cookieParser());
 app.use(express.static("public"));
 
 app.use("/api/v1/auth",authRouter);
-app.use("/api/v1/note",noteRouter);
+app.use("/api/v1/transaction",transactionRouter);
 
 app.use(errorHandler);
 

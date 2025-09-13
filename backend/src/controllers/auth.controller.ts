@@ -69,10 +69,32 @@ const sendSignupOtp = asyncHandler(
     const user: IUser = await User.create(userData);
 
     await resend.emails.send({
-      from: "HD <onboarding@resend.dev>",
+      from: "MoneyMate <onboarding@resend.dev>",
       to: [email],
       subject: "Your Sign up OTP",
-      html: `<p>Your OTP is : ${otp}</p>`
+      html: `
+      <div style="
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+      text-align: center;
+    ">
+      <h2 style="color: #1D4ED8;">Welcome to MoneyMate!</h2>
+      <p style="font-size: 16px; color: #333;">Use the following OTP to complete your sign up:</p>
+      <p style="
+        font-size: 24px;
+        font-weight: bold;
+        color: #EF4444;
+        margin: 20px 0;
+        letter-spacing: 2px;
+      ">${otp}</p>
+      <p style="font-size: 14px; color: #555;">This OTP is valid for 10 minutes.</p>
+      <p style="font-size: 14px; color: #999; margin-top: 30px;">If you did not request this, please ignore this email.</p>
+    </div>`
     });
 
     return res
@@ -163,10 +185,33 @@ const sendSigninOtp = asyncHandler(
     await user.save();
     console.log(user);
     await resend.emails.send({
-      from: "HD <onboarding@resend.dev>",
+      from: "MoneyMate <onboarding@resend.dev>",
       to: [email],
       subject: "Your Sign in OTP",
-      html: `<p>Your OTP is : ${otp}</p>`
+      html: `
+      <div style="
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      background-color: #f9f9f9;
+      text-align: center;
+    ">
+      <h2 style="color: #1D4ED8;">Sign in to HD</h2>
+      <p style="font-size: 16px; color: #333;">Use the following OTP to sign in:</p>
+      <p style="
+        font-size: 24px;
+        font-weight: bold;
+        color: #EF4444;
+        margin: 20px 0;
+        letter-spacing: 2px;
+      ">${otp}</p>
+      <p style="font-size: 14px; color: #555;">This OTP is valid for 10 minutes.</p>
+      <p style="font-size: 14px; color: #999; margin-top: 30px;">If you did not request this, please ignore this email.</p>
+    </div>
+      `
     });
 
     return res

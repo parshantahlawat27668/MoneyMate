@@ -10,8 +10,8 @@ interface ITokenResponse {
 
 const tokenGenerator = async (user:IUser):Promise<ITokenResponse> =>{
     try {
-        const accessToken = user.generateAccessToken();
-        const refreshToken = user.generateRefreshToken();
+        const accessToken = await user.generateAccessToken();
+        const refreshToken = await user.generateRefreshToken();
 
         user.refreshToken = refreshToken;
         await user.save({validateBeforeSave:false});

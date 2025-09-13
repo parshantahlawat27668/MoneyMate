@@ -101,12 +101,12 @@ const Register = () => {
         })
     }
     return (
-        <div className='w-screen h-screen flex items-center justify-center'>
-            <div className='md:border-[#00000070] md:border-[1px] rounded-2xl p-2 flex flex-row'>
+        <div className='w-screen h-screen flex items-center justify-center bg-gradient-to-tl from-green-700 to-blue-900'>
+            <div className='rounded-2xl p-2 flex flex-row bg-blue-100 '>
                 <form>
                     <h1 className='flex items-center gap-1 justify-center md:justify-start mt-2 md:mt-1 font-bold'>
                         <PiSpinnerBold color='#155dfc' size={20} />
-                        HD
+                        MoneyMate
                     </h1>
                     <div className='p-8 flex flex-col gap-3 w-80 sm:w-100'>
                         <div className=' flex flex-col items-center md:items-start mb-2'>
@@ -114,7 +114,7 @@ const Register = () => {
                             <p className='text-xs'>Sign up to enjoy the feature of HD</p>
                         </div>
                         <div className='relative'>
-                            <label className='absolute text-[12px] bg-white m-0 p-0 px-[7px] top-[-10px] left-[7px] text-[#00000085]'>
+                            <label className='absolute text-[12px] bg-blue-100 m-0 p-0 px-[7px] top-[-10px] left-[7px] text-[#00000085]'>
                                 Name
                             </label>
                             <input required type='text' className='border-[2px] border-[#00000035]  rounded-md outline-none py-2 px-2 w-full text-xs' ref={nameRef} readOnly={button === "sign-up" ? true: false}>
@@ -122,12 +122,12 @@ const Register = () => {
                         </div>
 
                         <div className='relative'>
-                            <label className='absolute text-[12px] bg-white m-0 p-0 px-[7px] top-[-10px] left-[7px] text-[#00000085]'>Date of Birth</label>
+                            <label className='absolute text-[12px] bg-blue-100 m-0 p-0 px-[7px] top-[-10px] left-[7px] text-[#00000085]'>Date of Birth</label>
                             <input required type='date' className='border-[2px] border-[#00000035] rounded-md outline-none py-2 px-2 w-full text-xs ' ref={dobRef} readOnly={button === "sign-up" ? true: false}></input>
                         </div>
 
                         <div className='relative'>
-                            <label className='absolute text-[12px] bg-white m-0 p-0 px-[7px] top-[-10px] left-[7px] text-[#00000085]'>Email</label>
+                            <label className='absolute text-[12px] bg-blue-100 m-0 p-0 px-[7px] top-[-10px] left-[7px] text-[#00000085]'>Email</label>
                             <input required type='email' className='border-[2px] border-[#00000035] rounded-md outline-none py-2 px-2 w-full text-xs' ref={emailRef}readOnly={button === "sign-up" ? true: false}></input>
                         </div>
                         {
@@ -158,7 +158,7 @@ const Register = () => {
                         <p className='text-xs text-center'>Already have an Account?? <Link to="/auth/signin" className='text-blue-500'>Sign in</Link></p>
                     </div>
                 </form>
-                <img src='/authImage.jpg' className='h-110 w-90 rounded-md object-cover hidden md:block'></img>
+                <img src='/authImage2.jpg' className='h-110 w-90 rounded-md object-cover hidden md:block'></img>
             </div>
         </div>
     )

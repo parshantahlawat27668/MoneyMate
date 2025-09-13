@@ -6,6 +6,7 @@ import { setUser } from '../../store/userSlice';
 import { useDispatch } from 'react-redux';
 import { ImSpinner9 } from "react-icons/im";
 import toast from 'react-hot-toast';
+import { RiMoneyRupeeCircleFill } from "react-icons/ri";
 
 type Button = "get-otp" | "sign-in";
 
@@ -50,7 +51,6 @@ const Login = () => {
             setLoading(false); // loading off
         }
         
-        console.log(emailRef.current?.value);
         axios.patch(`${import.meta.env.VITE_API_BASE_URL}/auth/verify/signin/otp`, { email: emailRef.current?.value, otp: otpRef.current?.value }, { withCredentials: true })
             .then((response) => {
                 toast.success(response.data.message);
@@ -60,7 +60,9 @@ const Login = () => {
                         setLoading(false);
                         navigate("/dashboard");
                     })
-                    .catch();
+                    .catch((error)=>{
+                        console.log(error);
+                    });
             })
             .catch((error) => {
                 console.log(error);
@@ -69,12 +71,12 @@ const Login = () => {
             });
     }
     return (
-        <div className='w-screen h-screen flex items-center justify-center '>
-            <div className=' rounded-2xl p-2 flex flex-row md:border-[1px] md:border-[#00000070] '>
+        <div className='w-screen h-screen flex items-center justify-center bg-gradient-to-tl from-green-700 to-blue-900'>
+            <div className=' rounded-2xl p-2 flex flex-row bg-blue-100 '>
                 <form className=''>
                     <h1 className='flex items-center gap-1  justify-center md:justify-start mt-2 md:mt-1 font-bold '>
-                        <PiSpinnerBold color='#155dfc' size={20} />
-                        HD
+                        <RiMoneyRupeeCircleFill color='#155dfc' size={20} />
+                        MoneyMate
                     </h1>
                     <div className='p-8 flex flex-col gap-3 w-80 sm:w-100'>
                         <div className=' flex flex-col gap-1 mb-2 items-center sm:items-start bg'>
@@ -84,7 +86,7 @@ const Login = () => {
 
 
                         <div className='relative '>
-                            <label className='absolute text-[12px] bg-white m-0 p-0 px-[7px] top-[-10px] left-[7px]'>Email</label>
+                            <label className='absolute text-[12px] bg-blue-100 m-0 p-0 px-[7px] top-[-10px] left-[7px]'>Email</label>
                             <input required type='email' className='border-[2px] border-[#00000035] rounded-md outline-none py-2 px-2 w-full text-xs' ref={emailRef} readOnly={button === "sign-in" ? true: false}></input>
                         </div>
 
@@ -117,7 +119,7 @@ const Login = () => {
                         <p className='text-xs text-center mt-3'>Need an account?? <Link to="/auth/signup" className='text-blue-500'>Create one</Link></p>
                     </div>
                 </form>
-                <img src='/authImage.jpg' className='h-110 w-90 rounded-md object-cover hidden md:block'></img>
+                <img src='/authImage2.jpg' className='h-110 w-90 rounded-md object-cover hidden md:block'></img>
             </div>
         </div>
     )

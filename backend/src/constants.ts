@@ -1,2 +1,2 @@
 
-export  const dbName:string = "hdNotes";
+export  const dbName:string = "MoneyMate";

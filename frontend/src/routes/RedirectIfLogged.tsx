@@ -4,7 +4,7 @@ import type { RootState } from "../store";
 
 const RedirectIfLogged = () => {
   const user = useSelector((state:RootState)=>state.user.activeUser);
-  return user ? <Navigate to="/dashboard" replace/> : <Navigate to="/auth/signin" replace/>;
+  return user ? <Navigate to="/home" replace/> : <Navigate to="/auth/signin" replace/>;
 }
 
 export default RedirectIfLogged;
